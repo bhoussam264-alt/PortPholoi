@@ -473,31 +473,7 @@ body::before { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ===== FIX HERO + PHOTO KBIRA + BORDER VERT ===== */
-.hero-with-photo {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  overflow: visible;
-}
-.hero-with-photo .hero-copy { flex: 1; min-width: 0; max-width: 580px; }
-.hero-with-photo .hero-copy h1 { font-size: 58px !important; line-height: 1.05; white-space: normal !important; word-break: normal !important; }
-.hero-photo-wrap { position: relative; flex-shrink: 0; width: 430px !important; height: 520px !important; }
-.hero-photo { width: 100% !important; height: 100% !important; object-fit: cover; object-position: top center; border-radius: 28px; border: 4px solid #10b981 !important; outline: 2px solid rgba(16, 185, 129, 0.3); outline-offset: 8px; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 25px 60px rgba(16, 185, 129, 0.35); position: relative; z-index: 2; }
-.hero-photo-glow { position: absolute; inset: -20px; background: linear-gradient(135deg, #10b981, #059669); filter: blur(50px); opacity: 0.5; border-radius: 35px; z-index: 1; }
-.hero-photo-badge { position: absolute; bottom: 20px; left: -15px; z-index: 3; background: #10b981; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.4); border: 2px solid #fff; }
-@media (max-width: 900px) {
-  .hero-with-photo { flex-direction: column; text-align: center; }
-  .hero-with-photo .hero-copy { max-width: 100%; }
-  .hero-with-photo .hero-copy h1 { font-size: 38px !important; }
-  .hero-photo-wrap { width: 100% !important; max-width: 340px; height: 420px !important; }
-}
-
-/* ===== LIGHT MODE - mli twerrek 3la bouton 🌙 / ☀️ ===== */
+/* ===== LIGHT MODE ===== */
 .light-mode { background: #fffdf8 !important; color: #111 !important; }
 .light-mode .site-header, .light-mode .nav-shell, .light-mode .hero, .light-mode .projects-section, .light-mode .skills-section { background: #fffdf8 !important; color: #111 !important; }
 .light-mode .hero-copy h1, .light-mode .section-topline h2, .light-mode .contact-content h2, .light-mode .project-info h3, .light-mode .skill-label, .light-mode .nav-links a, .light-mode .stats > div > b { color: #111 !important; }
@@ -515,14 +491,12 @@ body::before { display: none; }
 .light-mode .mobile-menu-button { background: #fff !important; color: #111 !important; border-color: #e5e0d5 !important; }
 .light-mode .eyebrow { background: #dcfce7 !important; color: #047857 !important; }
 
-/* Bouton langue dayman kayban */
 .lang-btn { background: #fff !important; color: #111 !important; }
 
-/* Contact responsive */
 @media (max-width: 768px) {
   .contact-grid { grid-template-columns: 1fr !important; }
 }
-/* Border bhal bhal l Skills w Projects */
+
 .skill-item,
 .project-card {
   border: 1px solid #2e2e2e !important;
@@ -532,7 +506,6 @@ body::before { display: none; }
   transition: 0.3s;
 }
 
-/* Ila bghiti f Light Mode y-ban border khfif */
 .light-mode .skill-item,
 .light-mode .project-card {
   border: 1px solid #e5e0d5 !important;
@@ -540,9 +513,180 @@ body::before { display: none; }
   box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-/* Hover - kay-tle3 chwiya */
 .skill-item:hover,
 .project-card:hover {
   border-color: #00a878 !important;
   transform: translateY(-3px);
+}
+
+/* ===== HERO AVEC PHOTO - VERSION FINALE CERCLE COMPLEXE ===== */
+.hero-with-photo {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  overflow: visible;
+}
+.hero-with-photo .hero-copy { flex: 1; min-width: 0; max-width: 580px; text-align: left; }
+.hero-with-photo .hero-copy h1 { font-size: 58px !important; line-height: 1.05; white-space: normal !important; word-break: normal !important; }
+
+.hero-photo-wrap {
+  --size: 340px;
+  --border: 6px;
+  --color1: #00a878;
+  --color2: #00e5a0;
+  --color3: #7c3aed;
+  --color4: #f59e0b;
+  position: relative !important;
+  width: var(--size) !important;
+  height: var(--size) !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  padding: var(--border) !important;
+  overflow: visible !important;
+  isolation: isolate;
+  background: conic-gradient(from var(--angle, 0deg), var(--color1) 0%, var(--color2) 25%, var(--color3) 50%, var(--color4) 75%, var(--color1) 100%);
+  box-shadow: 0 0 0 4px #0b0f14, 0 0 0 6px rgba(0, 168, 120, 0.25), 0 0 50px rgba(0, 168, 120, 0.55), 0 25px 60px rgba(0, 0, 0, 0.5);
+  animation: rotate-border 6s linear infinite, float-y 4s ease-in-out infinite;
+}
+
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 229, 160, 0.45);
+  animation: rotate-reverse 18s linear infinite;
+  z-index: -1;
+}
+
+.hero-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 168, 120, 0.45), transparent 65%);
+  filter: blur(28px);
+  z-index: -2;
+}
+
+.hero-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border-radius: 50% !important;
+  border: 4px solid #0b0f14 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s;
+}
+
+.hero-photo-wrap:hover .hero-photo { transform: scale(1.06); filter: brightness(1.08) contrast(1.05); }
+.hero-photo-wrap:hover { animation-play-state: paused; }
+
+.hero-photo-badge {
+  position: absolute !important;
+  bottom: 18px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+  background: rgba(11, 15, 20, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 229, 160, 0.5) !important;
+  color: #fff !important;
+  padding: 9px 16px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+  z-index: 3;
+}
+
+.hero-photo-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00e5a0;
+  box-shadow: 0 0 10px #00e5a0;
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.hero-photo-glow { display: none !important; }
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-border { to { --angle: 360deg; } }
+@keyframes rotate-reverse { to { transform: rotate(-360deg); } }
+@keyframes float-y { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.5; } }
+
+@media (max-width: 900px) {
+  .hero-with-photo { flex-direction: column !important; text-align: center; }
+  .hero-with-photo .hero-copy { max-width: 100%; text-align: center; }
+  .hero-with-photo .hero-copy h1 { font-size: 38px !important; }
+  .hero-photo-wrap { --size: 280px; }
+}
+
+@media (max-width: 700px) {
+  .hero-photo-wrap { --size: 260px; }
+}
+/* ===== FIX BOUTONS EN LIGHT MODE - BLANC SUR BLANC ===== */
+.light-mode .button {
+  color: #111 !important;
+}
+
+.light-mode .button-primary {
+  background: #00a878 !important;
+  color: #fff !important;
+  border-color: #00a878 !important;
+}
+.light-mode .button-primary:hover {
+  background: #00bd87 !important;
+  color: #fff !important;
+}
+
+.light-mode .button-outline {
+  background: #fff !important;
+  color: #111 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.light-mode .button-outline:hover {
+  background: #f0fdf4 !important;
+  border-color: #00a878 !important;
+  color: #047857 !important;
+}
+
+/* Icône mail + icône download */
+.light-mode .button-outline svg {
+  color: #00a878 !important;
+}
+.light-mode .button-outline span,
+.light-mode .button-outline {
+  -webkit-text-fill-color: #111 !important;
+}
+
+/* Bouton CV f Hero + Nav */
+.light-mode .nav-cv {
+  background: #00a878 !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+/* Bouton Hire me vert */
+.light-mode a.nav-cv[href="#contact"] {
+  background: #22c55e !important;
+  color: #fff !important;
 }
