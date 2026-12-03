@@ -76,6 +76,19 @@ const projects = [
   { name: "StageMaroc", title: "StageMaroc — Trouve ton stage au Maroc", category: "Le stage comme prochaine opportunité.", description: "Une plateforme pour trouver, publier et gérer les stages au Maroc pour étudiants, entreprises et administrateurs.", stack: ["React", "Base44", "API"], href: "https://stage-maroc-go.base44.app/", image: "/StageMaroc.png", type: "stage", index: "05", marker: "🎓", accent: "blue" },
   { name: "FellahDoc", title: "FellahDoc — La santé de ta ferme en un coup d'oeil", category: "L'agriculture intelligente comme prochaine opportunité.", description: "Une plateforme pour surveiller la santé des cultures, détecter les maladies et conseiller les agriculteurs marocains avec carte colorée, alertes et météo.", stack: ["React", "Base44", "API"], href: "https://fellah-doc-growth.base44.app/", image: "/felhdoc.png", type: "agriculture", index: "06", marker: "🌾", accent: "green" },
   { name: "AgriDrone", title: "AgriDrone — Votre ferme vue du ciel, vos décisions plus intelligentes", category: "Agriculture de précision au Maroc.", description: "Drone + IA pour économiser l'eau, l'engrais et augmenter la production. Surveillance des cultures par drone, analyse intelligente et aide à la décision pour les agriculteurs marocains.", stack: ["React", "Base44", "IA", "Drone"], href: "https://agri-drone-smart.base44.app/", image: "/Agridrone.png", type: "agriculture", index: "07", marker: "🚁", accent: "green" },
+  { 
+  name: "SmartFactory", 
+  title: "Smart Factory Manage — L'usine qui prévoit ses pannes avant qu'elles arrivent", 
+  category: "Usine Intelligente & Industrie Automobile au Maroc.", 
+  description: "Assistant IA pour l'Ingénieur. Déclaration de panne en 1 clic, prédiction des pannes par IA, alerte en temps réel et maintenance préventive. Pour que la ligne de production ne s'arrête jamais.", 
+  stack: ["React", "Base44", "IA", "Temps Réel"], 
+  href: "https://smart-thoughtful-factory-flow.base44.app/", 
+  image: "/engi.png", 
+  type: "industrie", 
+  index: "08", 
+  marker: "🏭", 
+  accent: "blue" 
+},
 ];
 
 const skills = [
